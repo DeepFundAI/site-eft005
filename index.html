@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EFT005 Local — Offline Canadian CPA 005 1,464-Byte EFT Generator, Validator &amp; CSV Parser</title>
+  <meta name="description" content="100% browser-local Payments Canada Standard 005 (CPA 005) 1,464-byte EFT generator, pre-bank validator, and reverse Excel CSV parser for RBC, TD, BMO, Scotiabank, CIBC &amp; Desjardins. Zero uploads.">
+  <link rel="canonical" href="https://eft005.deepfundai.com/">
+  <meta property="og:title" content="EFT005 Local — Offline Canadian CPA 005 1,464-Byte EFT Workbench">
+  <meta property="og:description" content="Generate, validate, and reverse-parse Canadian 1,464-byte CPA 005 Direct Deposit (C) &amp; PAD Debit (D) files strictly inside browser RAM.">
+  <meta property="og:url" content="https://eft005.deepfundai.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23ffffff'%3E005%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">005</span>
+        <span>EFT005 <span class="brand-sub">Local</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop" id="cspBadge">CSP connect-src 'none' · RAM Only</span>
+        <button type="button" class="btn-danger" id="clearRamBtn">Clear <span class="hide-sm">Bank Data from </span>RAM</button>
+        <button type="button" class="btn-ghost" id="openPricingBtn">Pricing<span class="hide-sm"> ($29)</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Canadian CPA 005 (1,464-Byte) EFT Generator &amp; Validator</h1>
+        <p>Convert CSV batches into Payments Canada Standard 005 Direct Deposit (C) &amp; PAD Debit (D) files, run 20+ pre-bank byte checks, and reverse-export audited Excel CSVs. Enforced 100% locally in RAM.</p>
+      </div>
+      <div class="hero-controls">
+        <button type="button" id="revealAccountsBtn">Reveal Accounts</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="EFT005 Workbench Views">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="inspect">1. Validate<span class="hide-sm"> &amp; Reverse CSV</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="generate">2. CSV &rarr; CPA 005<span class="hide-sm"> Generator</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reconcile">3. Reconcile<span class="hide-sm"> &amp; Routing</span></button>
+    </nav>
+
+    <section id="panelInspect">
+      <div class="card">
+        <div class="card-head">
+          <h2>Load 1,464-Byte CPA 005 (.eft / .txt) &amp; Audit</h2>
+          <div class="toolbar">
+            <label class="btn btn-primary file-label" for="eftFileInput">Upload CPA 005 File</label>
+            <input type="file" id="eftFileInput" class="sr-only" accept=".eft,.txt,.dat,.cpa,text/plain">
+            <button type="button" class="sample-btn" data-sample="clean">Sample: Clean Multi-Bank</button>
+            <button type="button" class="sample-btn" data-sample="defects">Sample: Bank Defects</button>
+            <button type="button" class="sample-btn" data-sample="pad">Sample: Property PAD</button>
+            <button type="button" id="exportCsvBtn">Export Audited CSV</button>
+          </div>
+        </div>
+        <div class="notice" id="inspectStatus">Loading synthetic Canadian CPA 005 sample in RAM...</div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="card-head"><h3>Pre-Bank Validation Findings (Click row to highlight 1&ndash;1,464 byte offset)</h3></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead><tr><th>Severity</th><th>Rule</th><th>Rec / Seg</th><th>Byte Pos</th><th>Diagnostic</th></tr></thead>
+            <tbody id="issuesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>1&ndash;1,464 Byte Record &amp; 6&times;240 Segment Inspector</h2>
+          <select id="sliceSelect" aria-label="Select Logical Record"></select>
+        </div>
+        <div class="raw-strip" id="rawStrip"></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead><tr><th>Byte Pos</th><th>CPA 005 Field</th><th>Raw Fixed Slice</th><th>Decoded Value</th></tr></thead>
+            <tbody id="sliceBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Parsed Payment Ledger (C Direct Deposit &amp; D PAD Segments)</h2></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead><tr><th>Rec/Seg</th><th>Dir</th><th>CPA Code</th><th class="num">Amount</th><th>Due Date</th><th>Routing (0IIITTTTT)</th><th>Account</th><th>Payee / Payor</th><th>Ref / Sundry</th></tr></thead>
+            <tbody id="txBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panelGenerate" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>CSV &rarr; 1,464-Byte CPA 005 EFT Generator</h2>
+          <div class="toolbar">
+            <label class="btn btn-primary file-label" for="csvFileInput">Upload Payment CSV</label>
+            <input type="file" id="csvFileInput" class="sr-only" accept=".csv,text/csv">
+            <button type="button" id="loadSampleCsvBtn">Load 6-Row Canadian CSV</button>
+            <button type="button" id="downloadTemplateBtn">Get CSV Template</button>
+          </div>
+        </div>
+        <div class="notice" id="genFileStatus">Upload your Canadian payroll/vendor/PAD CSV or load the synthetic 6-row sample.</div>
+        <div class="form-grid">
+          <div class="field"><label for="genBankPreset">Bank Data Centre Preset</label><select id="genBankPreset"></select></div>
+          <div class="field"><label for="genOriginatorId">Originator ID (Pos 11-20)</label><input id="genOriginatorId" type="text" maxlength="10"></div>
+          <div class="field"><label for="genFcn">File Creation # (Pos 21-24)</label><input id="genFcn" type="text" maxlength="4"></div>
+          <div class="field"><label for="genCreationDate">Creation Date (YYYY-MM-DD)</label><input id="genCreationDate" type="text" maxlength="10"></div>
+          <div class="field"><label for="genDataCentre">Data Centre (Pos 31-35)</label><input id="genDataCentre" type="text" maxlength="5"></div>
+          <div class="field"><label for="genCurrency">Currency (Pos 56-58)</label><select id="genCurrency"><option value="CAD">CAD — Canadian Dollar</option><option value="USD">USD — US Dollar</option></select></div>
+          <div class="field"><label for="genFraming">Record Line Framing</label><select id="genFraming"><option value="block_no_newline">Block 1,464B (No Newline · Default)</option><option value="crlf">CRLF (1,464B + \r\n)</option><option value="lf">LF (1,464B + \n)</option></select></div>
+          <div class="field"><label for="genShortName">Originator Short Name (15)</label><input id="genShortName" type="text" maxlength="15"></div>
+          <div class="field"><label for="genLongName">Originator Long Name (30)</label><input id="genLongName" type="text" maxlength="30"></div>
+          <div class="field"><label for="genRetRouting">Returns Routing (0IIITTTTT)</label><input id="genRetRouting" type="text" maxlength="9"></div>
+          <div class="field"><label for="genRetAccount">Returns Account (12)</label><input id="genRetAccount" type="text" maxlength="12"></div>
+        </div>
+        <div class="card-head mt-12">
+          <span id="genSummary">Waiting for CSV payment rows.</span>
+          <div class="toolbar">
+            <button type="button" class="btn-primary" id="downloadEftBtn" disabled>Download CPA 005 (.eft)</button>
+            <button type="button" id="sendToInspectBtn" disabled>Inspect Generated File</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead><tr><th>Dir</th><th>CPA Code</th><th class="num">Amount</th><th>Due Date</th><th>Routing</th><th>Account</th><th>Payee / Payor</th><th>Cross Ref</th></tr></thead>
+            <tbody id="genPreviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panelReconcile" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Batch Reconciliation by Financial Institution &amp; CPA Code</h2>
+          <div class="toolbar">
+            <span class="pill pill-ok" id="reconcileBadge">BALANCED ($0.00)</span>
+            <button type="button" id="exportReconBtn">Export Reconciliation JSON</button>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="expectedCreditInput">Ledger Expected Credits ($)</label><input id="expectedCreditInput" type="text" placeholder="Leave blank to match batch"></div>
+          <div class="field"><label for="expectedDebitInput">Ledger Expected Debits ($)</label><input id="expectedDebitInput" type="text" placeholder="Leave blank to match batch"></div>
+          <div class="field"><label for="routingCheckInput">Quick Check 0IIITTTTT Routing</label><input id="routingCheckInput" type="text" value="000312345" maxlength="9"><span class="field-hint" id="routingCheckOut"></span></div>
+          <div class="field"><label for="julianCheckInput">Quick Check Julian 0YYDDD / ISO</label><input id="julianCheckInput" type="text" value="2026-12-30" maxlength="10"><span class="field-hint" id="julianCheckOut"></span></div>
+        </div>
+        <div class="notice mt-12" id="varianceMsg">Load a CPA 005 batch to inspect totals.</div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead><tr><th>FI ID</th><th>Canadian Institution</th><th class="num">Credits (C)</th><th class="num">Debits (D)</th><th class="num">Gross Volume</th></tr></thead>
+            <tbody id="reconcileFiBody"></tbody>
+          </table>
+        </div>
+        <div class="card-head mt-12"><h3>Summary by CPA Standard 007 Transaction Code</h3></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead><tr><th>CPA Code</th><th>Description</th><th class="num">Items</th><th class="num">Total Amount</th></tr></thead>
+            <tbody id="reconcileCodeBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="pricingModal" hidden role="dialog" aria-modal="true" aria-labelledby="pricingTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="pricingTitle">EFT005 Local — Free Preview &amp; Planned Lifetime Pricing</h2>
+        <button type="button" id="closePricingBtn">Close</button>
+      </div>
+      <div id="pricingBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">Workbench</a>
+        <a href="/csv-to-cpa005-eft-generator/">CSV to CPA 005 Generator</a>
+        <a href="/cpa005-eft-validator-offline/">Offline CPA 005 Validator</a>
+        <a href="/cpa005-to-excel-csv-parser/">CPA 005 to Excel CSV Parser</a>
+        <a href="/canadian-pad-direct-deposit-1464-byte-spec/">1,464-Byte CPA 005 Spec</a>
+      </div>
+      <p>100% browser-local execution enforced by <code>Content-Security-Policy: connect-src 'none'</code>. Zero cookies, zero bank uploads. Independent formatting utility — not affiliated with Payments Canada or any bank. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+  <script src="/checkout-config.js"></script>
+  <script type="module" src="/src/app.mjs"></script>
+</body>
+</html>

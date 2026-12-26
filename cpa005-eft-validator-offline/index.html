@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline CPA 005 EFT File Validator (Catch Bank Rejections Before Upload) — EFT005 Local</title>
+  <meta name="description" content="Validate 1,464-byte Payments Canada Standard 005 EFT files offline before uploading to RBC, TD, BMO, Scotiabank, or CIBC. Detect Julian date, 0IIITTTTT routing, FCN, and Z-trailer errors.">
+  <link rel="canonical" href="https://eft005.deepfundai.com/cpa005-eft-validator-offline/">
+  <meta property="og:title" content="Offline CPA 005 EFT File Validator — Pre-Bank Byte Diagnostics">
+  <meta property="og:description" content="Audit 1,464-byte Canadian EFT files in browser RAM with clickable byte-offset highlighting and zero data uploads.">
+  <meta property="og:url" content="https://eft005.deepfundai.com/cpa005-eft-validator-offline/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23ffffff'%3E005%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">005</span><span>EFT005 <span class="brand-sub">Local</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">CSP connect-src 'none' · RAM Only</span>
+        <a class="btn btn-primary" href="/">Open Validator</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap seo-article">
+    <article class="card">
+      <h1>Offline Canadian CPA 005 EFT Validator &amp; Byte Inspector</h1>
+      <p>When a Canadian bank rejects an EFT payroll or rent collection batch, the portal often returns a cryptic message such as <em>"Invalid record length"</em>, <em>"FCN mismatch"</em>, or <em>"Trailer control total out of balance"</em>. <strong>EFT005 Local</strong> runs 20+ deterministic byte checks directly inside your browser before you log into RBC, TD, BMO, Scotiabank, CIBC, or Desjardins.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/">Run Free Offline CPA 005 Validator</a>
+        <a class="btn" href="/cpa005-to-excel-csv-parser/">Reverse CPA 005 to Excel CSV</a>
+      </div>
+
+      <h2>Top 8 Canadian Bank Rejection Reasons Caught Instantly</h2>
+      <ol>
+        <li><strong>UTF-8 BOM or non-ASCII accents:</strong> Excel or ERP exports often prepend <code>EF BB BF</code> or leave French accented characters that break 7-bit ASCII bank parsers.</li>
+        <li><strong>Record length drift (not 1,464 bytes):</strong> Missing trailing filler spaces in Header <code>A</code> (1,406 spaces), Trailer <code>Z</code> (1,352 spaces), or unused 240-byte payment segments.</li>
+        <li><strong>Non-blank segment after a blank segment:</strong> CPA 005 mandates that all active segments in a <code>C</code> or <code>D</code> record appear contiguously from Segment 1 onward.</li>
+        <li><strong>Invalid 0YYDDD Julian date:</strong> Leap-year traps such as <code>026366</code> in a 365-day year (2026) or missing leading zero.</li>
+        <li><strong>Malformed 9-digit <code>0IIITTTTT</code> routing:</strong> Missing leading zero, zero institution ID <code>000</code>, or zero branch transit <code>00000</code>.</li>
+        <li><strong>Originator ID or File Creation Number (FCN) drift:</strong> Positions 11–20 and 21–24 must match across Header <code>A</code>, every <code>C</code>/<code>D</code> record, segment positions 141–150, and Trailer <code>Z</code>.</li>
+        <li><strong>Z-trailer control total mismatch:</strong> Exact 14-digit debit/credit integer cents and 8-digit item counts must match the sum of all active segments to the penny.</li>
+        <li><strong>Accidental Test FCN <code>0000</code>:</strong> Flags production batches accidentally exported with bank test-mode File Creation Number <code>0000</code>.</li>
+      </ol>
+
+      <h2>Clickable 1&ndash;1,464 Byte Offset Diagnostics</h2>
+      <p>Every diagnostic finding links directly to the offending logical record and highlights the exact byte slice in the raw 1,464-byte strip so accounting teams and ERP developers can fix root causes in seconds.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">Workbench</a>
+        <a href="/csv-to-cpa005-eft-generator/">CSV to CPA 005 Generator</a>
+        <a href="/cpa005-eft-validator-offline/">Offline CPA 005 Validator</a>
+        <a href="/cpa005-to-excel-csv-parser/">CPA 005 to Excel CSV Parser</a>
+        <a href="/canadian-pad-direct-deposit-1464-byte-spec/">1,464-Byte CPA 005 Spec</a>
+      </div>
+      <p>100% browser-local via <code>CSP connect-src 'none'</code>. Not affiliated with Payments Canada or any Canadian bank. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV to CPA 005 EFT Generator (1,464-Byte Canadian Direct Deposit &amp; PAD) — EFT005 Local</title>
+  <meta name="description" content="Convert payroll, vendor AP, and property rent CSV spreadsheets into bank-ready 1,464-byte Payments Canada Standard 005 (CPA 005) EFT files locally in your browser with zero uploads.">
+  <link rel="canonical" href="https://eft005.deepfundai.com/csv-to-cpa005-eft-generator/">
+  <meta property="og:title" content="CSV to CPA 005 EFT Generator — Browser-Local 1,464-Byte Canadian Bank Format">
+  <meta property="og:description" content="Build strict 7-bit ASCII 1,464-byte CPA 005 files for RBC, TD, BMO, Scotiabank, CIBC, and Desjardins without uploading bank accounts to any server.">
+  <meta property="og:url" content="https://eft005.deepfundai.com/csv-to-cpa005-eft-generator/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23ffffff'%3E005%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">005</span><span>EFT005 <span class="brand-sub">Local</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">CSP connect-src 'none' · RAM Only</span>
+        <a class="btn btn-primary" href="/#generate">Open Generator</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap seo-article">
+    <article class="card">
+      <h1>CSV to Canadian CPA 005 (1,464-Byte) EFT File Generator</h1>
+      <p>Canadian banks — including RBC Express, TD WebBusiness, BMO Online Banking for Business, Scotiabank ScotiaConnect, CIBC Cash Management Online, and Desjardins AccèsD Affaires — accept bulk Direct Deposit (Credit <code>C</code>) and Pre-Authorized Debit (<code>D</code>) uploads in the <strong>Payments Canada Standard 005</strong> fixed-width 1,464-byte format.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/#generate">Launch CSV &rarr; CPA 005 Generator</a>
+        <a class="btn" href="/canadian-pad-direct-deposit-1464-byte-spec/">Read 1,464-Byte Field Reference</a>
+      </div>
+
+      <h2>Why Payroll &amp; Property Teams Avoid Cloud EFT Converters</h2>
+      <ul>
+        <li><strong>Sensitive routing &amp; account numbers stay in RAM:</strong> EFT005 Local enforces <code>Content-Security-Policy: connect-src 'none'</code> at the HTTP header layer, making outbound uploads technically impossible.</li>
+        <li><strong>Automatic 6&times;240 segment bucketing:</strong> Mixed Credit (<code>C</code>) and Debit (<code>D</code>) rows in a single CSV are cleanly separated into sequential 1,464-byte logical records with up to 6 payment segments per record and exact 240-space padding for unused slots.</li>
+        <li><strong>Strict BigInt integer-cent Z-trailer balancing:</strong> Eliminates JavaScript floating-point drift on 10-digit item amounts and 14-digit Z-record credit/debit control totals.</li>
+        <li><strong>French-Canadian ASCII folding:</strong> Characters such as <code>É</code>, <code>À</code>, and <code>Ç</code> are normalized to strict 7-bit printable ASCII (<code>0x20–0x7E</code>) so bank portals never reject encoding errors.</li>
+      </ul>
+
+      <h2>Required CSV Columns for Instant CPA 005 Export</h2>
+      <div class="table-wrap">
+        <table class="stack-mobile">
+          <thead><tr><th>Column</th><th>Format Example</th><th>CPA 005 Mapping</th></tr></thead>
+          <tbody>
+            <tr><td class="mono" data-label="Column">direction</td><td class="mono" data-label="Example">C or D</td><td data-label="Mapping">Logical record type: C = Direct Deposit Credit, D = PAD Debit</td></tr>
+            <tr><td class="mono" data-label="Column">cpa_code</td><td class="mono" data-label="Example">200 / 430 / 450 / 700</td><td data-label="Mapping">CPA Standard 007 3-digit transaction code (Segment pos 1-3)</td></tr>
+            <tr><td class="mono" data-label="Column">amount</td><td class="mono" data-label="Example">2450.75</td><td data-label="Mapping">Parsed to exact integer cents, zero-padded to 10 digits (pos 4-13)</td></tr>
+            <tr><td class="mono" data-label="Column">due_date</td><td class="mono" data-label="Example">2026-12-30</td><td data-label="Mapping">Converted to leap-year-aware 0YYDDD Julian date (pos 14-19)</td></tr>
+            <tr><td class="mono" data-label="Column">institution_id + transit_number</td><td class="mono" data-label="Example">003 + 12345</td><td data-label="Mapping">Composed into 9-digit 0IIITTTTT routing (pos 20-28)</td></tr>
+            <tr><td class="mono" data-label="Column">account_number</td><td class="mono" data-label="Example">1004567</td><td data-label="Mapping">Left-justified space-padded 12-char account (pos 29-40)</td></tr>
+            <tr><td class="mono" data-label="Column">customer_name</td><td class="mono" data-label="Example">CLAIRE TREMBLAY</td><td data-label="Mapping">30-char Payee / Payor legal name (pos 81-110)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Flexible Bank Framing: Block, CRLF, or LF</h2>
+      <p>Most Canadian cash-management portals expect unframed 1,464-byte continuous blocks (<code>block_no_newline</code>), while certain corporate SFTP hosts expect <code>CRLF</code> (<code>\r\n</code>) or <code>LF</code> (<code>\n</code>) line endings. EFT005 Local supports all three without UTF-8 BOM.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">Workbench</a>
+        <a href="/csv-to-cpa005-eft-generator/">CSV to CPA 005 Generator</a>
+        <a href="/cpa005-eft-validator-offline/">Offline CPA 005 Validator</a>
+        <a href="/cpa005-to-excel-csv-parser/">CPA 005 to Excel CSV Parser</a>
+        <a href="/canadian-pad-direct-deposit-1464-byte-spec/">1,464-Byte CPA 005 Spec</a>
+      </div>
+      <p>100% browser-local via <code>CSP connect-src 'none'</code>. Not affiliated with Payments Canada or any Canadian bank. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPA 005 to Excel CSV Parser (Reverse Unpack 1,464-Byte EFT Files) — EFT005 Local</title>
+  <meta name="description" content="Unpack opaque 1,464-byte Canadian CPA 005 (.eft / .txt) bank files into clean, formula-safe Excel CSV spreadsheets with institution names, ISO dates, and penny-exact totals.">
+  <link rel="canonical" href="https://eft005.deepfundai.com/cpa005-to-excel-csv-parser/">
+  <meta property="og:title" content="CPA 005 to Excel CSV Parser — Offline Canadian EFT Reader">
+  <meta property="og:description" content="Decode 6x240-byte CPA 005 payment segments into UTF-8 BOM Excel CSVs with formula-injection protection locally in browser RAM.">
+  <meta property="og:url" content="https://eft005.deepfundai.com/cpa005-to-excel-csv-parser/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23ffffff'%3E005%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">005</span><span>EFT005 <span class="brand-sub">Local</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">CSP connect-src 'none' · RAM Only</span>
+        <a class="btn btn-primary" href="/">Open Parser</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap seo-article">
+    <article class="card">
+      <h1>Reverse-Parse Canadian CPA 005 (.eft) Files into Excel CSV</h1>
+      <p>Need to audit an ERP-generated CPA 005 file from Sage, QuickBooks Desktop Canada, Yardi, or NetSuite before releasing funds? Raw 1,464-byte records pack six 240-byte payment segments side-by-side on a single line, making visual review in Notepad impossible. <strong>EFT005 Local</strong> unpacks every segment into a clean tabular ledger and formula-safe Excel CSV.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/">Unpack a CPA 005 File Now</a>
+        <a class="btn" href="/#reconcile">Open Institution Reconciliation View</a>
+      </div>
+
+      <h2>What the Reverse CSV Export Unpacks Automatically</h2>
+      <ul>
+        <li><strong>Record &amp; segment traceability:</strong> Every row preserves its exact <code>record_num</code> and <code>segment_num</code> (1–6) so discrepancies map straight back to the raw bank file.</li>
+        <li><strong>Automatic Canadian FI lookup:</strong> Splits 9-digit <code>0IIITTTTT</code> routing into <code>institution_id</code>, <code>transit_number</code>, and readable institution label (RBC, TD, BMO, Scotiabank, CIBC, National Bank, Tangerine, Desjardins).</li>
+        <li><strong>Julian to ISO date decoding:</strong> Converts <code>0YYDDD</code> into both standard <code>YYYY-MM-DD</code> and original Julian strings.</li>
+        <li><strong>Excel CSV security hardening:</strong> Prepends UTF-8 BOM for seamless Microsoft Excel opening and neutralizes spreadsheet formula-injection prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, CR) inside payee names or sundry fields.</li>
+      </ul>
+
+      <h2>Zero-Retention Audit Workflow for Canadian Bookkeepers</h2>
+      <p>Account numbers are masked on screen by default (<code>***4567</code>) with an optional toggle for spot checks. When finished auditing, click <strong>Clear Bank Data from RAM</strong> to wipe every parsed transaction and file buffer immediately.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">Workbench</a>
+        <a href="/csv-to-cpa005-eft-generator/">CSV to CPA 005 Generator</a>
+        <a href="/cpa005-eft-validator-offline/">Offline CPA 005 Validator</a>
+        <a href="/cpa005-to-excel-csv-parser/">CPA 005 to Excel CSV Parser</a>
+        <a href="/canadian-pad-direct-deposit-1464-byte-spec/">1,464-Byte CPA 005 Spec</a>
+      </div>
+      <p>100% browser-local via <code>CSP connect-src 'none'</code>. Not affiliated with Payments Canada or any Canadian bank. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

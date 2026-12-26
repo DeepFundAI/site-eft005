@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://eft005.deepfundai.com/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://eft005.deepfundai.com/csv-to-cpa005-eft-generator/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eft005.deepfundai.com/cpa005-eft-validator-offline/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eft005.deepfundai.com/cpa005-to-excel-csv-parser/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eft005.deepfundai.com/canadian-pad-direct-deposit-1464-byte-spec/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.85</priority>
+  </url>
+</urlset>

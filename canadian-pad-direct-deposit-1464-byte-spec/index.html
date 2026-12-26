@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments Canada Standard 005 (CPA 005) 1,464-Byte Specification Reference — EFT005 Local</title>
+  <meta name="description" content="Complete byte-by-byte reference for Payments Canada Standard 005 (CPA 005): Record A header, 6x240-byte C/D payment segments, Z trailer, 0IIITTTTT routing, 0YYDDD Julian dates, and CPA 007 codes.">
+  <link rel="canonical" href="https://eft005.deepfundai.com/canadian-pad-direct-deposit-1464-byte-spec/">
+  <meta property="og:title" content="Canadian CPA 005 1,464-Byte Fixed-Width File Specification Guide">
+  <meta property="og:description" content="Exact byte positions for Record A, C/D 240-byte segments, Record Z totals, and Canadian institution routing codes.">
+  <meta property="og:url" content="https://eft005.deepfundai.com/canadian-pad-direct-deposit-1464-byte-spec/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230284c7'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='12' fill='%23ffffff'%3E005%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">005</span><span>EFT005 <span class="brand-sub">Local</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">CSP connect-src 'none' · RAM Only</span>
+        <a class="btn btn-primary" href="/">Open Workbench</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap seo-article">
+    <article class="card">
+      <h1>Payments Canada Standard 005 (CPA 005) 1,464-Byte Spec Guide</h1>
+      <p>Every Canadian Automated Funds Transfer (AFT) file formatted under <strong>Payments Canada Standard 005</strong> consists of fixed-length <strong>1,464-byte 7-bit printable ASCII</strong> logical records: one <code>A</code> Header, one or more <code>C</code> (Credit / Direct Deposit) or <code>D</code> (Debit / PAD) detail records, and one <code>Z</code> Trailer.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/">Validate a CPA 005 File</a>
+        <a class="btn" href="/#generate">Generate CPA 005 from CSV</a>
+      </div>
+
+      <h2>Record A — File Header (Bytes 1&ndash;1,464)</h2>
+      <div class="table-wrap">
+        <table class="stack-mobile">
+          <thead><tr><th>Positions</th><th>Len</th><th>Field</th><th>Rule</th></tr></thead>
+          <tbody>
+            <tr><td class="mono" data-label="Pos">1</td><td class="mono" data-label="Len">1</td><td data-label="Field">Record Type</td><td data-label="Rule">Constant <code>A</code></td></tr>
+            <tr><td class="mono" data-label="Pos">2&ndash;10</td><td class="mono" data-label="Len">9</td><td data-label="Field">Logical Record Count</td><td data-label="Rule">Constant <code>000000001</code></td></tr>
+            <tr><td class="mono" data-label="Pos">11&ndash;20</td><td class="mono" data-label="Len">10</td><td data-label="Field">Originator ID</td><td data-label="Rule">Bank-assigned 10-char Originator ID (must match C/D/Z)</td></tr>
+            <tr><td class="mono" data-label="Pos">21&ndash;24</td><td class="mono" data-label="Len">4</td><td data-label="Field">File Creation Number</td><td data-label="Rule">Sequential <code>0001–9999</code> (<code>0000</code> test only)</td></tr>
+            <tr><td class="mono" data-label="Pos">25&ndash;30</td><td class="mono" data-label="Len">6</td><td data-label="Field">Creation Date</td><td data-label="Rule">Julian <code>0YYDDD</code> (e.g. 2026-12-26 = <code>026360</code>)</td></tr>
+            <tr><td class="mono" data-label="Pos">31&ndash;35</td><td class="mono" data-label="Len">5</td><td data-label="Field">Destination Data Centre</td><td data-label="Rule">5-digit processing centre code (e.g. RBC <code>00300</code>, TD <code>00400</code>)</td></tr>
+            <tr><td class="mono" data-label="Pos">56&ndash;58</td><td class="mono" data-label="Len">3</td><td data-label="Field">Currency Code</td><td data-label="Rule"><code>CAD</code> or <code>USD</code> (single currency per file)</td></tr>
+            <tr><td class="mono" data-label="Pos">59&ndash;1464</td><td class="mono" data-label="Len">1406</td><td data-label="Field">Filler</td><td data-label="Rule">1,406 ASCII spaces</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Records C &amp; D — 24-Byte Header + 6&times;240-Byte Payment Segments</h2>
+      <p>Each <code>C</code> or <code>D</code> logical record begins with a 24-byte header (<code>Record Type</code> 1, <code>Sequence</code> 2–10, <code>Originator ID</code> 11–20, <code>FCN</code> 21–24), followed by six 240-byte segments starting at bytes <strong>25, 265, 505, 745, 985, and 1225</strong>. Key relative offsets inside each 240-byte segment:</p>
+      <ul>
+        <li><code>1–3</code>: 3-digit CPA Standard 007 Transaction Code (<code>200</code> Payroll, <code>430</code> Bill/Rent PAD, <code>450</code> Vendor, <code>460</code> AP, <code>700</code> Business PAD)</li>
+        <li><code>4–13</code>: 10-digit zero-padded integer cents (no decimal point)</li>
+        <li><code>14–19</code>: Due / funds-available Julian date (<code>0YYDDD</code>)</li>
+        <li><code>20–28</code>: 9-digit Institutional ID Number (<code>0IIITTTTT</code>: leading <code>0</code> + 3-digit FI + 5-digit Branch Transit)</li>
+        <li><code>29–40</code>: 12-char left-justified account number</li>
+        <li><code>66–80</code> (15B), <code>81–110</code> (30B), <code>111–140</code> (30B): Originator Short Name, Payee/Payor Name, Originator Long Name</li>
+        <li><code>141–150</code> (10B), <code>151–169</code> (19B), <code>170–190</code> (9B+12B): Originator ID, Cross Reference, Returns Routing &amp; Account</li>
+      </ul>
+
+      <h2>Record Z — Control Trailer (Bytes 1&ndash;1,464)</h2>
+      <p>Carries total logical record count (pos 2–10), 14-digit total debit cents (25–38), 8-digit debit count (39–46), 14-digit total credit cents (47–60), 8-digit credit count (61–68), E/F error-correction totals (69–112), and 1,352 trailing spaces.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">Workbench</a>
+        <a href="/csv-to-cpa005-eft-generator/">CSV to CPA 005 Generator</a>
+        <a href="/cpa005-eft-validator-offline/">Offline CPA 005 Validator</a>
+        <a href="/cpa005-to-excel-csv-parser/">CPA 005 to Excel CSV Parser</a>
+        <a href="/canadian-pad-direct-deposit-1464-byte-spec/">1,464-Byte CPA 005 Spec</a>
+      </div>
+      <p>100% browser-local via <code>CSP connect-src 'none'</code>. Not affiliated with Payments Canada or any Canadian bank. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

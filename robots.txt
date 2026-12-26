@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eft005.deepfundai.com/sitemap.xml
